@@ -1,0 +1,36 @@
+services:
+  web_e_pma:
+    build: ./build_php_con_pma
+    ports:
+      - "127.0.0.1:80:80"
+    volumes:
+      - ./www:/var/www/html
+    env_file:
+      - .env
+    environment:
+      MYSQL_HOST: db
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      PMA_HOST: db
+      PMA_PORT: 3306
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.4
+    env_file:
+      - .env
+    volumes:
+      - dati_mysql:/var/lib/mysql
+    networks:
+      - default
+      - rete_condivisa
+
+volumes:
+  dati_mysql:
+
+networks:
+  rete_condivisa:
+    name: rete_condivisa
+    driver: bridge
