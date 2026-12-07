@@ -1,0 +1,12 @@
+# File con credenziali e variabili d'ambiente locali
+.env
+*.env
+!.env.example
+
+# File temporanei / sistema / editor
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.vscode/
+.idea/
