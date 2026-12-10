@@ -43,7 +43,7 @@ try {
                     </div>
                 <?php endif; ?>
 
-                <a href="http://localhost/pma" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary mt-2">
+                <a href="pma" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary mt-2">
                     Apri phpMyAdmin
                 </a>
             </div>
