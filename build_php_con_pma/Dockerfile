@@ -4,6 +4,7 @@ FROM php:8.3-apache
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     unzip \
+    openssl \
     libzip-dev \
     libpng-dev \
     libjpeg-dev \
@@ -12,6 +13,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && docker-php-ext-install -j$(nproc) mysqli pdo pdo_mysql zip gd \
     && rm -rf /var/lib/apt/lists/*
 
+    # Abilita mod_ssl e crea certificato autofirmato per test locali su localhost
+RUN a2enmod ssl \
+    && mkdir -p /etc/apache2/ssl \
+    && openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+        -keyout /etc/apache2/ssl/selfsigned.key \
+        -out /etc/apache2/ssl/selfsigned.crt \
+        -subj "/CN=localhost"
+        
 # Scarica ed estrae phpMyAdmin in /usr/share/phpmyadmin
 RUN curl -fsSL https://www.phpmyadmin.net/downloads/phpMyAdmin-latest-all-languages.tar.gz -o /tmp/pma.tar.gz \
     && mkdir -p /usr/share/phpmyadmin \

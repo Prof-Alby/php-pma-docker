@@ -3,6 +3,7 @@ services:
     build: ./build_php_con_pma
     ports:
       - "127.0.0.1:80:80"
+      - "127.0.0.1:443:443"
     volumes:
       - ./www:/var/www/html
     env_file:
