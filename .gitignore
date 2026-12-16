@@ -1,5 +1,5 @@
 # File con credenziali e variabili d'ambiente locali
-.env
+#.env
 *.env
 !.env.example
 
