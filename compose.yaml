@@ -2,8 +2,8 @@ services:
   web_e_pma:
     build: ./build_php_con_pma
     ports:
-      - "127.0.0.1:80:80"
-      - "127.0.0.1:443:443"
+      - "80:80"
+      - "443:443"
     volumes:
       - ./www:/var/www/html
     env_file:
@@ -24,14 +24,9 @@ services:
       - .env
     volumes:
       - dati_mysql:/var/lib/mysql
-    networks:
-      - default
-      - rete_condivisa
+    ports:
+      - "3306:3306"
 
 volumes:
   dati_mysql:
 
-networks:
-  rete_condivisa:
-    name: rete_condivisa
-    driver: bridge
